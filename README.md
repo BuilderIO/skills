@@ -31,6 +31,10 @@ See the [full CLI docs below](#install).
   - [`/factory-recover`](#factory-recover) - Resume
   interrupted work when its authorization and worktree are still valid.
 - [`/an`](#an) - Open and operate Agent-Native apps beside the conversation.
+- [`/install-app`](#install-app) - Clone and launch a customizable app.
+- [`/find-mods`](#find-mods) - Search the Store for compatible mods.
+- [`/apply-mod`](#apply-mod) - Apply or roll back changes on a Git branch.
+- [`/publish-mod`](#publish-mod) - Package a source change and share it on GitHub.
 - [`/webmcp`](#webmcp) - Open web apps in the built-in browser and use MCP tools first.
 - [`/visual-plan`](#visual-plan) - Turn text plans into rich visual plans.
 - [`/visual-recap`](#visual-recap) - Turn diffs into interactive visual recaps.
@@ -190,6 +194,26 @@ The plugin registers Dispatch MCP automatically for Claude and Codex at
 `https://dispatch.agent-native.com/mcp`. In ChatGPT, add that same URL as
 an OAuth custom connector. The host may need a reload or connector rescan after
 installation.
+
+### [`/install-app`](skills/install-app/SKILL.md)
+
+Set up a source checkout with Git and Node 24 or newer. Ask for a custom
+Excalidraw to get a local copy and, on macOS, a launcher you can drag to the Dock.
+
+### [`/find-mods`](skills/find-mods/SKILL.md)
+
+Search the Agent-Native Store by app or feature. Check which mods have a
+source package and whether they fit your checkout.
+
+### [`/apply-mod`](skills/apply-mod/SKILL.md)
+
+Preview a change with `npx an-mod`, apply it on a separate branch, and verify
+the result. The skill also covers resolving conflicts, removal, and rollback.
+
+### [`/publish-mod`](skills/publish-mod/SKILL.md)
+
+Turn an edit into a reusable mod. Validate the package, inspect a dry run,
+and publish a pinned Git reference only when authorized.
 
 ### [`/webmcp`](skills/webmcp/README.md)
 
@@ -464,6 +488,7 @@ npx @agent-native/skills@latest add --skill quick-recap
 npx @agent-native/skills@latest add --skill visual-recap --with-github-action
 npx @agent-native/skills@latest add --skill rewind
 npx @agent-native/skills@latest add --skill webmcp
+npx @agent-native/skills@latest add --skill find-mods
 ```
 
 You can also use Vercel's `skills` CLI for a plain skill-folder copy:
