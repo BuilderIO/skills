@@ -259,6 +259,11 @@ try {
   const rewind = await readRewindSkill(requestedSource);
 
   console.log(`Using ${sources.label}`);
+  for (const name of ["install-app", "find-mods", "apply-mod", "publish-mod"]) {
+    const source = path.resolve(requestedSource, "packages/mods/skills", name);
+    if (check) await assertSkillCurrent(name, source);
+    else await copySkill(name, source);
+  }
   if (check) {
     await assertSkillCurrent("an", sources.an);
     await assertSkillCurrent("visual-plan", sources.visualPlan);
